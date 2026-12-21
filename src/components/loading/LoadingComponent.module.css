@@ -1,4 +1,4 @@
-.loader-container {
+.container {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -16,6 +16,6 @@
     }
 }
 
-.loader-image {
+.image {
     animation: pulse 1.2s ease-in-out infinite;
 }

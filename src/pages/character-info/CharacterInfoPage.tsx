@@ -1,9 +1,9 @@
 import {GoBackButton} from '../../components/goback-button/GoBackButton.tsx'
-import './CharacterInfoPage.css'
+import styles from './CharacterInfoPage.module.css'
 
 export function CharacterInfoPage() {
     return (
-        <div className='character-info-page'>
+        <div className={styles.page}>
             <GoBackButton />
             CharacterInfoPage
         </div>

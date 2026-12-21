@@ -3,12 +3,13 @@ import {render, screen, within} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {describe, expect, it, vi} from 'vitest'
 import {Select} from './Select'
+import styles from './Select.module.css'
 
 const options = ['value 1', 'value 2', 'value 3']
 
 const placeholder = 'Выбери значение'
 
-const testIds = {button: 'select-button', options: 'select-options'}
+const testIds = {container: 'select-container', button: 'select-button', options: 'select-options'}
 
 function ControlledSelect() {
     const [value, setValue] = useState<string | null>(null)
@@ -84,13 +85,14 @@ describe('Select', () => {
     })
 
     it('Добавляет переданный className к контейнеру', () => {
-        const {container} = render(
+        render(
             <Select
                 options={options}
                 className='test-class'
+                dataTestIds={testIds}
             />
         )
-        expect(container.querySelector('.select-container')).toHaveClass('test-class')
+        expect(screen.getByTestId(testIds.container)).toHaveClass('test-class')
     })
 
     it('По умолчанию использует size large', () => {
@@ -100,7 +102,7 @@ describe('Select', () => {
                 dataTestIds={testIds}
             />
         )
-        expect(screen.getByTestId(testIds.button)).toHaveClass('select_large')
+        expect(screen.getByTestId(testIds.button)).toHaveClass(styles.large)
     })
 
     it('Меняет размер на small через проп size', () => {
@@ -112,8 +114,8 @@ describe('Select', () => {
             />
         )
         const button = screen.getByTestId(testIds.button)
-        expect(button).toHaveClass('select_small')
-        expect(button).not.toHaveClass('select_large')
+        expect(button).toHaveClass(styles.small)
+        expect(button).not.toHaveClass(styles.large)
     })
 
     it('Рендерит кастомный элемент рядом с выбранным значением', () => {

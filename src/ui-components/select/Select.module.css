@@ -1,25 +1,25 @@
-.select-container {
+.container {
     position: relative;
     border-radius: 6px;
     cursor: pointer;
     border: 1px solid var(--color-border);
 }
 
-.select-container:hover {
+.container:hover {
     box-shadow: 0 0 8px 2px var(--color-shadow);
 }
 
-.select_large {
+.large {
     width: 240px;
     height: 55px;
 }
 
-.select_small {
+.small {
     width: 95px;
     height: 21px;
 }
 
-.select-button {
+.button {
     width: 100%;
     height: 100%;
     display: flex;
@@ -32,12 +32,12 @@
     padding: 0;
 }
 
-.select-button_text {
+.buttonText {
     display: flex;
     align-items: center;
 }
 
-.select-button_text_large {
+.buttonTextLarge {
     font-weight: 400;
     font-size: 16px;
     line-height: 19px;
@@ -45,16 +45,16 @@
     padding-left: 14px;
 }
 
-.select-button_text_small {
+.buttonTextSmall {
     padding-left: 5px;
 }
 
-.select-button:focus-visible {
+.button:focus-visible {
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
 }
 
-.select-options {
+.options {
     position: absolute;
     top: 100%;
     left: 0;
@@ -67,55 +67,55 @@
     background: var(--color-bg-primary);
 }
 
-.select-option {
+.option {
     display: flex;
     align-items: center;
     margin: 10px 0;
 }
 
-.select-options_large .select-option {
+.optionsLarge .option {
     padding-left: 14px;
 }
 
-.select-options_small .select-option {
+.optionsSmall .option {
     padding-left: 5px;
 }
 
-.select-option[aria-selected='true'] {
+.option[aria-selected='true'] {
     border-radius: 6px;
     background-color: var(--color-bg-selected);
 }
 
-.select-option:hover,
-.select-option:focus {
+.option:hover,
+.option:focus {
     border-radius: 6px;
     text-shadow: 0.3px 0 0 currentcolor;
     background-color: var(--color-bg-hover);
 }
 
-.select-option:focus {
+.option:focus {
     outline: 2px solid #1a73e8;
     outline-offset: -2px;
 }
 
-.select-options_keyboard-nav .select-option:hover:not([aria-selected='true']) {
+.optionsKeyboardNav .option:hover:not([aria-selected='true']) {
     text-shadow: none;
     background-color: transparent;
 }
 
-.select-option[aria-selected='true']:focus-visible {
+.option[aria-selected='true']:focus-visible {
     background-color: var(--color-bg-selected-focused);
 }
 
-.select-arrow-icon_large {
+.arrowIconLarge {
     margin-right: 15px;
 }
 
-.select-arrow-icon_small {
+.arrowIconSmall {
     margin-right: 10px;
     transform: scale(0.8);
 }
 
-.select-arrow-icon_closed {
+.arrowIconClosed {
     transform: rotate(180deg);
 }

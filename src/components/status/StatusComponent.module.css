@@ -5,14 +5,14 @@
     margin-left: 5px;
 }
 
-.status-alive {
+.alive {
     background-color: var(--color-status-alive);
 }
 
-.status-dead {
+.dead {
     background-color: var(--color-status-dead);
 }
 
-.status-unknown {
+.unknown {
     background-color: var(--color-status-unknown);
 }

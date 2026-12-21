@@ -1,5 +1,5 @@
-import './Footer.css'
+import styles from './Footer.module.css'
 
 export function Footer() {
-    return <footer className='footer'>Made with love by Youmetsu</footer>
+    return <footer className={styles.footer}>Made with love by Youmetsu</footer>
 }

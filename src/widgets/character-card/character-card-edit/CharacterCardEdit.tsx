@@ -5,7 +5,8 @@ import {STATUS_FILTER_VALUES} from '@/constants'
 import type {Status} from '@/enums'
 import type {Character} from '@/types'
 import {Input, Select} from '@/ui-components'
-import './CharacterCardEdit.css'
+import cardStyles from '../CharacterCard.module.css'
+import styles from './CharacterCardEdit.module.css'
 
 interface CharacterCardEditProps {
     character: Character
@@ -31,30 +32,30 @@ export function CharacterCardEdit({character, className, onChange, onSave, onCan
     }
 
     return (
-        <div className={classNames('character-card character-card-edit', className)}>
+        <div className={classNames(cardStyles.commonCardContainer, styles.cardContainer, className)}>
             <Avatar
                 src={character.image}
                 alt={character.name}
             />
 
-            <div className='character-card__info'>
+            <div className={cardStyles.info}>
                 <Input
                     placeholder='Enter name...'
                     value={character.name}
                     onChange={handleNameChange}
                 />
 
-                <div className='character-card__info-field-block'>
+                <div className={cardStyles.infoFieldBlock}>
                     <div className='text-bold-medium'>Gender</div>
                     <div className='text-small'>{character.gender}</div>
                 </div>
 
-                <div className='character-card__info-field-block'>
+                <div className={cardStyles.infoFieldBlock}>
                     <div className='text-bold-medium'>Species</div>
                     <div className='text-small'>{character.species}</div>
                 </div>
 
-                <div className='character-card__info-field-block'>
+                <div className={cardStyles.infoFieldBlock}>
                     <div className='text-bold-medium'>Location</div>
                     <Input
                         placeholder='Enter location...'
@@ -64,7 +65,7 @@ export function CharacterCardEdit({character, className, onChange, onSave, onCan
                     />
                 </div>
 
-                <div className='character-card__info-field-block'>
+                <div className={cardStyles.infoFieldBlock}>
                     <div className='text-bold-medium'>Status</div>
                     <Select
                         options={STATUS_FILTER_VALUES}
@@ -72,7 +73,7 @@ export function CharacterCardEdit({character, className, onChange, onSave, onCan
                         renderDecoration={(option) => {
                             return <StatusComponent status={option} />
                         }}
-                        className='character-card-edit__status'
+                        className={styles.status}
                         value={character.status}
                         onSelect={handleStatusSelect}
                         size='small'
@@ -83,7 +84,7 @@ export function CharacterCardEdit({character, className, onChange, onSave, onCan
             <button
                 type='button'
                 aria-label='Save'
-                className='character-card-edit__save-button'
+                className={styles.saveButton}
                 onClick={onSave}
             >
                 <CheckMarkIcon />
@@ -91,7 +92,7 @@ export function CharacterCardEdit({character, className, onChange, onSave, onCan
             <button
                 type='button'
                 aria-label='Cancel'
-                className='character-card-edit__cancel-button'
+                className={styles.cancelButton}
                 onClick={onCancel}
             >
                 <CrossIcon />

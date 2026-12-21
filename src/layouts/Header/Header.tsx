@@ -1,13 +1,14 @@
+import classNames from 'classnames'
 import {LogoIcon, SunIcon} from '@/assets'
-import './Header.css'
+import styles from './Header.module.css'
 
 export function Header() {
     return (
-        <header className='header'>
-            <LogoIcon className='header-logo' />
-            <div className='settings-block'>
-                <SunIcon className='theme-icon settings-icon' />
-                <div className='language-mode settings-icon'>РУ</div>
+        <header className={styles.header}>
+            <LogoIcon />
+            <div className={styles.settingsBlock}>
+                <SunIcon className={classNames(styles.themeIcon, styles.settingsIcon)} />
+                <div className={classNames(styles.languageMode, styles.settingsIcon)}>РУ</div>
             </div>
         </header>
     )

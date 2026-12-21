@@ -2,7 +2,7 @@ import {type KeyboardEvent, type ReactElement, type ReactNode, useMemo, useRef, 
 import classNames from 'classnames'
 import {FocusTrap} from 'focus-trap-react'
 import {ArrowDownFilledIcon} from '@/assets'
-import './Select.css'
+import styles from './Select.module.css'
 
 interface SelectProps<T extends ReactNode> {
     options: T[]
@@ -13,6 +13,7 @@ interface SelectProps<T extends ReactNode> {
     className?: string
     onSelect?: (option: T | null) => void
     dataTestIds?: {
+        container: string
         button: string
         options: string
     }
@@ -103,18 +104,19 @@ export function Select<T extends ReactNode>({
             }}
         >
             <div
-                className={classNames('select-container', className, {
-                    select_large: size === 'large',
-                    select_small: size === 'small',
+                data-testid={dataTestIds?.container}
+                className={classNames(styles.container, className, {
+                    [styles.large]: size === 'large',
+                    [styles.small]: size === 'small',
                 })}
             >
                 <button
                     type='button'
                     tabIndex={isOpen ? -1 : 0}
                     data-testid={dataTestIds?.button}
-                    className={classNames('select-button', {
-                        select_large: size === 'large',
-                        select_small: size === 'small',
+                    className={classNames(styles.button, {
+                        [styles.large]: size === 'large',
+                        [styles.small]: size === 'small',
                     })}
                     onClick={() => {
                         setIsKeyboardNav(false)
@@ -123,9 +125,9 @@ export function Select<T extends ReactNode>({
                     onKeyDown={handleButtonKeyDown}
                 >
                     <div
-                        className={classNames('select-button_text', {
-                            'select-button_text_large': size === 'large',
-                            'select-button_text_small': size === 'small',
+                        className={classNames(styles.buttonText, {
+                            [styles.buttonTextLarge]: size === 'large',
+                            [styles.buttonTextSmall]: size === 'small',
                             'text-small': size === 'small',
                         })}
                     >
@@ -134,19 +136,19 @@ export function Select<T extends ReactNode>({
                     </div>
                     <ArrowDownFilledIcon
                         className={classNames({
-                            'select-arrow-icon_large': size === 'large',
-                            'select-arrow-icon_small': size === 'small',
-                            'select-arrow-icon_closed': isOpen,
+                            [styles.arrowIconLarge]: size === 'large',
+                            [styles.arrowIconSmall]: size === 'small',
+                            [styles.arrowIconClosed]: isOpen,
                         })}
                     />
                 </button>
                 {isOpen && (
                     <ul
                         ref={optionsListRef}
-                        className={classNames('select-options', {
-                            'select-options_large': size === 'large',
-                            'select-options_small': size === 'small',
-                            'select-options_keyboard-nav': isKeyboardNav,
+                        className={classNames(styles.options, {
+                            [styles.optionsLarge]: size === 'large',
+                            [styles.optionsSmall]: size === 'small',
+                            [styles.optionsKeyboardNav]: isKeyboardNav,
                         })}
                         role='listbox'
                         data-testid={dataTestIds?.options}
@@ -157,8 +159,7 @@ export function Select<T extends ReactNode>({
                                 ref={(el) => {
                                     optionRefs.current[index] = el
                                 }}
-                                className={classNames('select-option', {
-                                    'select-option__selected': option === value,
+                                className={classNames(styles.option, {
                                     'text-select-large': size === 'large',
                                     'text-small': size === 'small',
                                 })}

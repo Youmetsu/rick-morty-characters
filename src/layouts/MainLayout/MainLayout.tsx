@@ -3,13 +3,13 @@ import {Toaster} from 'react-hot-toast'
 import {ErrorBoundary} from '@/components'
 import {Footer} from '../Footer/Footer.tsx'
 import {Header} from '../Header/Header.tsx'
-import './MainLayout.css'
+import styles from './MainLayout.module.css'
 
 export function MainLayout() {
     return (
-        <div className='main-layout'>
+        <div className={styles.mainLayout}>
             <Header />
-            <main className='main-block'>
+            <main className={styles.mainBlock}>
                 <ErrorBoundary fallback={<p>Something went wrong on this page.</p>}>
                     <Outlet />
                 </ErrorBoundary>
@@ -17,7 +17,7 @@ export function MainLayout() {
             <Footer />
             <Toaster
                 position='bottom-right'
-                containerClassName='toast'
+                containerClassName={styles.toast}
             />
         </div>
     )
