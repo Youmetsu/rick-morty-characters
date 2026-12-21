@@ -1,5 +1,5 @@
 import {LoadingBigIcon, LoadingSmallIcon} from '@/assets'
-import './LoadingComponent.css'
+import styles from './LoadingComponent.module.css'
 
 interface LoadingComponentProps {
     size?: 'large' | 'small'
@@ -8,11 +8,11 @@ interface LoadingComponentProps {
 
 export function LoadingComponent({size = 'large', text}: LoadingComponentProps) {
     return (
-        <div className='loader-container'>
+        <div className={styles.container}>
             {size === 'large' ? (
-                <LoadingBigIcon className='loader-image' />
+                <LoadingBigIcon className={styles.image} />
             ) : (
-                <LoadingSmallIcon className='loader-image' />
+                <LoadingSmallIcon className={styles.image} />
             )}
             {text && <div>{text}</div>}
         </div>

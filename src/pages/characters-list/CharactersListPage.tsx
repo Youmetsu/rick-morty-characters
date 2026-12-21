@@ -4,7 +4,7 @@ import {useIntersectionObserver} from '@/hooks'
 import {CharacterCard, FilterPanel} from '@/widgets'
 import {useFilterValues} from '@/widgets/filter-panel/useFilterValues.ts'
 import {useCharacters} from './useCharacters.ts'
-import './CharactersListPage.css'
+import styles from './CharactersListPage.module.css'
 
 export function CharactersListPage() {
     const {filters, setSearchName, setSpecies, setGender, setStatus} = useFilterValues()
@@ -13,7 +13,7 @@ export function CharactersListPage() {
     const {ref} = useIntersectionObserver(loadMore, {enabled: canLoadMore})
 
     return (
-        <div className='character-list-page'>
+        <div className={styles.page}>
             <RimLogo />
             <FilterPanel
                 filters={filters}
@@ -22,7 +22,7 @@ export function CharactersListPage() {
                 onSetGender={setGender}
                 onSetStatus={setStatus}
             />
-            <div className='characters'>
+            <div className={styles.characters}>
                 {characters.map((item) => {
                     return (
                         <CharacterCard
@@ -44,7 +44,6 @@ export function CharactersListPage() {
                 <button
                     type='button'
                     aria-label='Retry'
-                    className='retry-button'
                     onClick={handleRetry}
                 >
                     <RetryIcon />

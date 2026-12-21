@@ -1,10 +1,14 @@
-.character-card-edit__status {
+.cardContainer {
+    position: relative;
+}
+
+.status {
     position: relative;
     right: 5px;
 }
 
-.character-card-edit__cancel-button,
-.character-card-edit__save-button {
+.cancelButton,
+.saveButton {
     position: absolute;
     right: 8px;
     display: flex;
@@ -21,16 +25,16 @@
     transition: opacity 0.15s ease;
 }
 
-.character-card-edit__cancel-button {
+.cancelButton {
     top: 8px;
 }
 
-.character-card-edit__save-button {
+.saveButton {
     top: 8px;
     right: 44px;
 }
 
-.character-card-edit:hover .character-card-edit__cancel-button,
-.character-card-edit:hover .character-card-edit__save-button {
+.cardContainer:hover .cancelButton,
+.cardContainer:hover .saveButton {
     pointer-events: auto;
 }

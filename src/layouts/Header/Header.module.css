@@ -7,11 +7,11 @@
     padding: 0 210px;
 }
 
-.settings-block {
+.settingsBlock {
     display: flex;
 }
 
-.theme-icon {
+.themeIcon {
     color: var(--color-gray-icon);
     border: 1px solid var(--color-border);
     border-radius: 8px;
@@ -19,7 +19,7 @@
     margin-right: 15px;
 }
 
-.language-mode {
+.languageMode {
     width: 41px;
     height: 41px;
     box-sizing: border-box;
@@ -31,7 +31,7 @@
     padding: 7px;
 }
 
-.settings-icon:hover {
+.settingsIcon:hover {
     cursor: pointer;
     border: 1px solid var(--color-border);
     box-shadow: 0 0 8px 2px var(--color-shadow);

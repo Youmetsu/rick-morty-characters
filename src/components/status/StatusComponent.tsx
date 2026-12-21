@@ -1,6 +1,6 @@
 import classNames from 'classnames'
 import {Status} from '@/enums'
-import './StatusComponent.css'
+import styles from './StatusComponent.module.css'
 
 interface StatusComponentProps {
     status: Status
@@ -10,10 +10,10 @@ interface StatusComponentProps {
 export function StatusComponent({status, className}: StatusComponentProps) {
     return (
         <div
-            className={classNames('status', className, {
-                'status-alive': status === Status.ALIVE,
-                'status-dead': status === Status.DEAD,
-                'status-unknown': status === Status.UNKNOWN,
+            className={classNames(styles.status, className, {
+                [styles.alive]: status === Status.ALIVE,
+                [styles.dead]: status === Status.DEAD,
+                [styles.unknown]: status === Status.UNKNOWN,
             })}
         />
     )

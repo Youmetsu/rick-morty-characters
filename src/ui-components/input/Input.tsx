@@ -2,7 +2,7 @@ import {useId, useRef} from 'react'
 import classNames from 'classnames'
 import type {ChangeEvent, ReactElement} from 'react'
 import {CrossIcon} from '@/assets'
-import './Input.css'
+import styles from './Input.module.css'
 
 interface InputProps {
     value?: string
@@ -45,24 +45,24 @@ export function Input({
     }
 
     return (
-        <div className={classNames('input', classNameContainer)}>
+        <div className={classNames(styles.input, classNameContainer)}>
             {label && (
                 <label
                     htmlFor={inputId}
-                    className='input__label'
+                    className={styles.label}
                     data-testid={dataTestIds?.label}
                 >
                     {label}
                 </label>
             )}
             <div
-                className={classNames('input__container', {
-                    'input__container--underlined': variant === 'underlined',
-                    'input__container--bordered': variant === 'bordered',
+                className={classNames(styles.container, {
+                    [styles.containerUnderlined]: variant === 'underlined',
+                    [styles.containerBordered]: variant === 'bordered',
                 })}
                 data-testid={dataTestIds?.inputContainer}
             >
-                {renderDecoration && <div className='input__decoration'>{renderDecoration()}</div>}
+                {renderDecoration && <div className={styles.decoration}>{renderDecoration()}</div>}
                 <input
                     ref={inputRef}
                     type='text'
@@ -70,10 +70,10 @@ export function Input({
                     placeholder={placeholder}
                     value={value || ''}
                     onChange={handleChange}
-                    className={classNames('input__field', className, {
-                        'input__field--underlined': variant === 'underlined',
+                    className={classNames(styles.field, className, {
+                        [styles.fieldUnderlined]: variant === 'underlined',
                         'text-bold-large': variant === 'underlined',
-                        'input__field--bordered': variant === 'bordered',
+                        [styles.fieldBordered]: variant === 'bordered',
                     })}
                     data-testid={dataTestIds?.input}
                 />
@@ -81,9 +81,9 @@ export function Input({
                     <button
                         type='button'
                         aria-label='Очистить поле'
-                        className={classNames('input__clear-icon', {
-                            'input__clear-icon--underlined': variant === 'underlined',
-                            'input__clear-icon--bordered': variant === 'bordered',
+                        className={classNames(styles.clearIcon, {
+                            [styles.clearIconUnderlined]: variant === 'underlined',
+                            [styles.clearIconBordered]: variant === 'bordered',
                         })}
                         onClick={handleClear}
                         data-testid={dataTestIds?.crossIcon}

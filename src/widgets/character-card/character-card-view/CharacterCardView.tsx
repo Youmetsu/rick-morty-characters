@@ -4,7 +4,8 @@ import {Avatar, StatusComponent} from '@/components'
 import {STATUS_FILTER_VALUES} from '@/constants'
 import {Status} from '@/enums/status.ts'
 import type {Character} from '@/types'
-import './CharacterCardView.css'
+import cardStyles from '../CharacterCard.module.css'
+import styles from './CharacterCardView.module.css'
 
 interface CharCardViewProps {
     character: Character
@@ -17,42 +18,42 @@ export function CharacterCardView({character, className, onEditClick, onFavorite
     const status = STATUS_FILTER_VALUES.find((item) => item === character.status) ?? Status.UNKNOWN
 
     return (
-        <div className={classNames('character-card character-card-view', className)}>
+        <div className={classNames(cardStyles.commonCardContainer, styles.cardContainer, className)}>
             <Avatar
                 src={character.image}
                 alt={character.name}
             />
 
-            <div className='character-card__info'>
+            <div className={cardStyles.info}>
                 <a
                     href={`character/${character.id}`}
-                    className='character-card-view__link field-underline text-bold-large text-wrapper'
+                    className={classNames(styles.link, 'field-underline text-bold-large text-wrapper')}
                 >
                     {character.name}
                 </a>
 
-                <div className='character-card__info-field-block'>
+                <div className={cardStyles.infoFieldBlock}>
                     <div className='text-bold-medium'>Gender</div>
                     <div className='text-small'>{character.gender}</div>
                 </div>
 
-                <div className='character-card__info-field-block'>
+                <div className={cardStyles.infoFieldBlock}>
                     <div className='text-bold-medium'>Species</div>
                     <div className='text-small'>{character.species}</div>
                 </div>
 
-                <div className='character-card__info-field-block'>
+                <div className={cardStyles.infoFieldBlock}>
                     <div className='text-bold-medium'>Location</div>
                     <div className='text-small field-underline text-wrapper'>{character.location.name}</div>
                 </div>
 
-                <div className='character-card__info-field-block'>
+                <div className={cardStyles.infoFieldBlock}>
                     <div className='text-bold-medium'>Status</div>
-                    <div className='character-card-view__status-block'>
+                    <div className={styles.statusBlock}>
                         <div className='text-small field-bordered'>{character.status}</div>
                         <StatusComponent
                             status={status}
-                            className='character-card-view__status-indicator'
+                            className={styles.statusIndicator}
                         />
                     </div>
                 </div>
@@ -61,7 +62,7 @@ export function CharacterCardView({character, className, onEditClick, onFavorite
             <button
                 type='button'
                 aria-label='Edit'
-                className='character-card-view__edit-button'
+                className={styles.editButton}
                 onClick={onEditClick}
             >
                 <EditIcon />
@@ -69,7 +70,7 @@ export function CharacterCardView({character, className, onEditClick, onFavorite
             <button
                 type='button'
                 aria-label='Add to favorites'
-                className='character-card-view__favorite-button'
+                className={styles.favoriteButton}
                 onClick={onFavoriteClick}
             >
                 <FavoriteIcon />

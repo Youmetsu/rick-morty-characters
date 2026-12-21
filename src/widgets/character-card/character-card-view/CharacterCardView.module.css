@@ -1,25 +1,29 @@
-.character-card-view__link {
+.cardContainer {
+    position: relative;
+}
+
+.link {
     display: block;
     color: inherit;
     text-decoration: none;
 }
 
-.character-card-view__link:hover,
-.character-card-view__link:focus {
+.link:hover,
+.link:focus {
     border-bottom-color: var(--color-focus);
 }
 
-.character-card-view__status-block {
+.statusBlock {
     display: flex;
     align-items: center;
 }
 
-.character-card-view__status-indicator {
+.statusIndicator {
     margin-left: 4px;
 }
 
-.character-card-view__edit-button,
-.character-card-view__favorite-button {
+.editButton,
+.favoriteButton {
     position: absolute;
     right: 8px;
     display: flex;
@@ -37,16 +41,16 @@
     transition: opacity 0.15s ease;
 }
 
-.character-card-view__edit-button {
+.editButton {
     top: 8px;
 }
 
-.character-card-view__favorite-button {
+.favoriteButton {
     bottom: 8px;
 }
 
-.character-card-view:hover .character-card-view__edit-button,
-.character-card-view:hover .character-card-view__favorite-button {
+.cardContainer:hover .editButton,
+.cardContainer:hover .favoriteButton {
     opacity: 1;
     pointer-events: auto;
 }

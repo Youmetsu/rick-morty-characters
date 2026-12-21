@@ -4,7 +4,7 @@ import {GENDER_FILTER_VALUES, SPECIES_FILTER_VALUES, STATUS_FILTER_VALUES} from 
 import type {Gender, Species, Status} from '@/enums'
 import type {Filters} from '@/types'
 import {Input, Select} from '@/ui-components'
-import './FilterPanel.css'
+import styles from './FilterPanel.module.css'
 
 interface FilterPanelProps {
     filters: Filters
@@ -16,10 +16,10 @@ interface FilterPanelProps {
 
 export function FilterPanel({filters, onSetSearchName, onSetSpecies, onSetGender, onSetStatus}: FilterPanelProps) {
     return (
-        <div className='filters'>
+        <div className={styles.filters}>
             <Input
                 placeholder='Filter by name...'
-                classNameContainer='filters__element'
+                classNameContainer={styles.element}
                 variant='bordered'
                 value={filters.searchName}
                 renderDecoration={() => {
@@ -31,7 +31,7 @@ export function FilterPanel({filters, onSetSearchName, onSetSpecies, onSetGender
             <Select
                 options={SPECIES_FILTER_VALUES}
                 placeholder='Species'
-                className='filters__element'
+                className={styles.element}
                 value={filters.species}
                 onSelect={onSetSpecies}
             />
@@ -39,7 +39,7 @@ export function FilterPanel({filters, onSetSearchName, onSetSpecies, onSetGender
             <Select
                 options={GENDER_FILTER_VALUES}
                 placeholder='Gender'
-                className='filters__element'
+                className={styles.element}
                 value={filters.gender}
                 onSelect={onSetGender}
             />
@@ -50,7 +50,7 @@ export function FilterPanel({filters, onSetSearchName, onSetSpecies, onSetGender
                 renderDecoration={(option) => {
                     return <StatusComponent status={option} />
                 }}
-                className='filters__element'
+                className={styles.element}
                 value={filters.status}
                 onSelect={onSetStatus}
             />

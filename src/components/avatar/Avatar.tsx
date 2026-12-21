@@ -1,4 +1,4 @@
-import './Avatar.css'
+import styles from './Avatar.module.css'
 
 interface AvatarProps {
     src: string
@@ -7,11 +7,11 @@ interface AvatarProps {
 
 export function Avatar({src, alt = ''}: AvatarProps) {
     return (
-        <div className='avatar-container'>
+        <div className={styles.avatar}>
             <img
                 src={src}
                 alt={alt}
-                className='avatar-image'
+                className={styles.image}
             />
         </div>
     )

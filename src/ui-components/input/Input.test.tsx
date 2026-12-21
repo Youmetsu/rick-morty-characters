@@ -3,6 +3,7 @@ import {render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {describe, expect, it} from 'vitest'
 import {Input} from './Input.tsx'
+import styles from './Input.module.css'
 
 const testIds = {
     label: 'input-label',
@@ -109,11 +110,11 @@ describe('Input', () => {
     it('Отображается по умолчанию вариант type=underline', () => {
         render(<Input dataTestIds={testIds} />)
 
-        expect(screen.getByTestId(testIds.inputContainer)).toHaveClass('input__container--underlined')
-        expect(screen.getByTestId(testIds.input)).toHaveClass('input__field--underlined')
+        expect(screen.getByTestId(testIds.inputContainer)).toHaveClass(styles.containerUnderlined)
+        expect(screen.getByTestId(testIds.input)).toHaveClass(styles.fieldUnderlined)
 
-        expect(screen.getByTestId(testIds.inputContainer)).not.toHaveClass('input__container--bordered')
-        expect(screen.getByTestId(testIds.input)).not.toHaveClass('input__field--bordered')
+        expect(screen.getByTestId(testIds.inputContainer)).not.toHaveClass(styles.containerBordered)
+        expect(screen.getByTestId(testIds.input)).not.toHaveClass(styles.fieldBordered)
     })
 
     it('Отображается вариант type=bordered', () => {
@@ -124,11 +125,11 @@ describe('Input', () => {
             />
         )
 
-        expect(screen.getByTestId(testIds.inputContainer)).toHaveClass('input__container--bordered')
-        expect(screen.getByTestId(testIds.input)).toHaveClass('input__field--bordered')
+        expect(screen.getByTestId(testIds.inputContainer)).toHaveClass(styles.containerBordered)
+        expect(screen.getByTestId(testIds.input)).toHaveClass(styles.fieldBordered)
 
-        expect(screen.getByTestId(testIds.inputContainer)).not.toHaveClass('input__container--underlined')
-        expect(screen.getByTestId(testIds.input)).not.toHaveClass('input__field--underlined')
+        expect(screen.getByTestId(testIds.inputContainer)).not.toHaveClass(styles.containerUnderlined)
+        expect(screen.getByTestId(testIds.input)).not.toHaveClass(styles.fieldUnderlined)
     })
 
     it('По умолчанию кастомный элемент (decoration) отсутствует', () => {

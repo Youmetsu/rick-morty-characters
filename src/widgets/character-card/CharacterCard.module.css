@@ -1,19 +1,18 @@
-.character-card {
+.commonCardContainer {
     width: 508px;
     height: 248px;
     box-shadow: 0 0 8px 2px var(--color-shadow);
-    position: relative;
     display: flex;
     gap: 13px;
 }
 
-.character-card__info {
+.info {
     margin-top: 7px;
     margin-right: 7px;
     min-width: 0;
 }
 
-.character-card__info-field-block {
+.infoFieldBlock {
     display: flex;
     flex-direction: column;
     margin: 7px 0;

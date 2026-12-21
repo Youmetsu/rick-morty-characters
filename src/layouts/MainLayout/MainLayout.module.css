@@ -1,10 +1,10 @@
-.main-layout {
+.mainLayout {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
 }
 
-.main-block {
+.mainBlock {
     flex: 1;
     margin: 26px 198px 0;
 }
