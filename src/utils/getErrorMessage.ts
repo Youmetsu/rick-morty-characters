@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-export function getErrorMessage(error: unknown): string {
+export function getErrorMessage(error: unknown, notFoundMessage = 'Object not found.'): string {
     if (axios.isAxiosError(error)) {
         if (!error.response) {
             return 'Network error. Please check your connection.'
@@ -8,7 +8,7 @@ export function getErrorMessage(error: unknown): string {
 
         switch (error.response.status) {
             case 404:
-                return 'Characters not found.'
+                return notFoundMessage
             case 429:
                 return 'Too many requests. Please wait a few seconds.'
             case 500:

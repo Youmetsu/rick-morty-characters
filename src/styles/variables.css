@@ -1,5 +1,6 @@
 :root {
     --color-gray-icon: #98989a;
+    --color-text-info: #8e8e93;
     --color-bg-primary: #ffffff;
     --color-bg-hover: #f5f5f5;
     --color-bg-selected: #e8f4fd;
@@ -10,5 +11,7 @@
     --color-status-alive: #12b800;
     --color-status-dead: #df0000;
     --color-status-unknown: #ff9900;
+    --color-border-avatar: #f2f2f7;
+    --color-divider: #21212114;
     --footer-height: 60px;
 }

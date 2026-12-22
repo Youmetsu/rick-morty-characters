@@ -4,7 +4,7 @@ import {toast} from 'react-hot-toast'
 import {getCharacters} from '@/api'
 import {useDebouncedValue} from '@/hooks'
 import type {Character, Filters} from '@/types'
-import {getErrorMessage} from './getErrorMessage.ts'
+import {getErrorMessage} from '@/utils'
 
 interface UseCharactersParams {
     filters: Filters
@@ -54,7 +54,7 @@ export function useCharacters({filters}: UseCharactersParams) {
                 }
 
                 setHasError(true)
-                toast.error(getErrorMessage(error))
+                toast.error(getErrorMessage(error, 'Characters not found.'))
             } finally {
                 if (!abortController.signal.aborted) {
                     setIsLoading(false)

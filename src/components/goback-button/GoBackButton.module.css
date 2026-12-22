@@ -18,3 +18,7 @@
 .arrowLeft {
     margin-right: 8px;
 }
+
+.label {
+    text-transform: uppercase;
+}
