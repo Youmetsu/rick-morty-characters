@@ -1,14 +1,22 @@
 @import url('./styles/reset.css');
 @import url('./styles/variables.css');
 
+@font-face {
+    font-family: Karla;
+    src: url('./assets/fonts/Karla-VariableFont_wght.ttf') format('truetype');
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+}
+
 body {
     margin: 0;
-    font-family: Roboto, serif;
+    font-family: Roboto, sans-serif;
     line-height: 20px;
 }
 
 .text-bold-large {
-    font-family: Roboto, serif;
+    font-family: Roboto, sans-serif;
     font-weight: 500;
     font-size: 20px;
     line-height: 30px;
@@ -16,7 +24,7 @@ body {
 }
 
 .text-bold-medium {
-    font-family: Roboto, serif;
+    font-family: Roboto, sans-serif;
     font-weight: 500;
     font-size: 16px;
     line-height: 21px;
@@ -24,7 +32,7 @@ body {
 }
 
 .text-small {
-    font-family: Roboto, serif;
+    font-family: Roboto, sans-serif;
     font-weight: 400;
     font-size: 14px;
     line-height: 21px;
@@ -32,10 +40,19 @@ body {
 }
 
 .text-select-large {
-    font-family: Roboto, serif;
+    font-family: Roboto, sans-serif;
     font-weight: 400;
     font-size: 16px;
     line-height: 19px;
+}
+
+.text-bold-karla {
+    font-family: Karla, sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 100%;
+    letter-spacing: 0;
+    text-align: center;
 }
 
 /* для полей, которые в режиме редактирования будут меняться на input */

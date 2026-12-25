@@ -1,9 +1,8 @@
 import classNames from 'classnames'
 import {EditIcon, FavoriteIcon} from '@/assets'
 import {Avatar, StatusComponent} from '@/components'
-import {STATUS_FILTER_VALUES} from '@/constants'
-import {Status} from '@/enums/status.ts'
 import type {Character} from '@/types'
+import {getCharacterStatus} from '@/utils'
 import cardStyles from '../CharacterCard.module.css'
 import styles from './CharacterCardView.module.css'
 
@@ -15,7 +14,7 @@ interface CharCardViewProps {
 }
 
 export function CharacterCardView({character, className, onEditClick, onFavoriteClick}: CharCardViewProps) {
-    const status = STATUS_FILTER_VALUES.find((item) => item === character.status) ?? Status.UNKNOWN
+    const status = getCharacterStatus(character.status)
 
     return (
         <div className={classNames(cardStyles.commonCardContainer, styles.cardContainer, className)}>
