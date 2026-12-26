@@ -1,3 +1,4 @@
+import {Link} from 'react-router'
 import classNames from 'classnames'
 import {EditIcon, FavoriteIcon} from '@/assets'
 import {Avatar, StatusComponent} from '@/components'
@@ -24,12 +25,12 @@ export function CharacterCardView({character, className, onEditClick, onFavorite
             />
 
             <div className={cardStyles.info}>
-                <a
-                    href={`character/${character.id}`}
+                <Link
+                    to={`/character/${character.id}`}
                     className={classNames(styles.link, 'field-underline text-bold-large text-wrapper')}
                 >
                     {character.name}
-                </a>
+                </Link>
 
                 <div className={cardStyles.infoFieldBlock}>
                     <div className='text-bold-medium'>Gender</div>

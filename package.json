@@ -64,6 +64,7 @@
         "*.{ts,tsx,css,md}": "prettier --write"
     },
     "overrides": {
+        "typescript": "$typescript",
         "eslint-plugin-react": {
             "eslint": "$eslint"
         },

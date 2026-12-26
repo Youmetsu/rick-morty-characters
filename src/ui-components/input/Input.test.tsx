@@ -149,14 +149,25 @@ describe('Input', () => {
         expect(screen.getByTestId('decoration')).toBeInTheDocument()
     })
 
-    it('Применяется кастомный className к корневому элементу', () => {
-        const {container} = render(
+    it('Применяется кастомный className к полю ввода', () => {
+        render(
             <Input
                 dataTestIds={testIds}
                 className='custom-class'
             />
         )
 
-        expect(container.firstChild).toHaveClass('custom-class')
+        expect(screen.getByTestId(testIds.input)).toHaveClass('custom-class')
+    })
+
+    it('Применяется кастомный classNameContainer к корневому элементу', () => {
+        const {container} = render(
+            <Input
+                dataTestIds={testIds}
+                classNameContainer='custom-container'
+            />
+        )
+
+        expect(container.firstChild).toHaveClass('custom-container')
     })
 })
