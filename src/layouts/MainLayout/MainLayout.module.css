@@ -6,7 +6,7 @@
 
 .mainBlock {
     flex: 1;
-    margin: 26px 198px 0;
+    margin: 26px 0 0;
 }
 
 /* Перебиваем стили библиотеки через important, иначе надо было бы делать через inline стили */

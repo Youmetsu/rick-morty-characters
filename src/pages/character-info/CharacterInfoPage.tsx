@@ -1,4 +1,4 @@
-import {useParams} from 'react-router'
+import {Navigate, useParams} from 'react-router'
 import classNames from 'classnames'
 import {Avatar, GoBackButton, LoadingComponent} from '@/components'
 import {getCharacterStatus} from '@/utils'
@@ -21,6 +21,15 @@ export function CharacterInfoPage() {
           ]
         : []
 
+    if (!isLoading && isNotFound) {
+        return (
+            <Navigate
+                to='/not-found'
+                replace
+            />
+        )
+    }
+
     return (
         <div className={styles.page}>
             <GoBackButton />
@@ -33,7 +42,7 @@ export function CharacterInfoPage() {
                             className={styles.avatar}
                         />
 
-                        <h1 className={styles.characterName}>{character.name}</h1>
+                        <h2 className={styles.characterName}>{character.name}</h2>
 
                         <h2 className={classNames(styles.textInfo, styles.infoHeader)}>Information</h2>
 
@@ -48,14 +57,6 @@ export function CharacterInfoPage() {
                                 </div>
                             ))}
                         </dl>
-                    </div>
-                )}
-                {!isLoading && isNotFound && (
-                    <div
-                        role='alert'
-                        className='text-bold-karla'
-                    >
-                        Character not found
                     </div>
                 )}
                 {!isLoading && hasError && (
